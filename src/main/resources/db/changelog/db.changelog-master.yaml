@@ -1,0 +1,11 @@
+databaseChangeLog:
+  - include:
+      file: db/changelog/001-create-parts.yaml
+  - include:
+      file: db/changelog/002-seed-parts.yaml
+  - include:
+      file: db/changelog/003-more-parts.yaml
+  - include:
+      file: db/changelog/004-search.yaml
+  - include:
+      file: db/changelog/005-search-trigger.yaml

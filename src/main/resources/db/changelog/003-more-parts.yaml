@@ -1,0 +1,35 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-more-parts
+      author: autoparts
+      changes:
+        - insert:
+            tableName: parts
+            columns:
+              - column: {name: name, value: "Повітряний фільтр"}
+              - column: {name: brand, value: "Mann"}
+              - column: {name: category, value: "Фільтри"}
+              - column: {name: part_number, value: "A4"}
+              - column: {name: price, valueNumeric: 300}
+              - column: {name: stock, valueNumeric: 10}
+              - column: {name: description, value: "Повітряний фільтр"}
+        - insert:
+            tableName: parts
+            columns:
+              - column: {name: name, value: "Ремінь"}
+              - column: {name: brand, value: "Gates"}
+              - column: {name: category, value: "Двигун"}
+              - column: {name: part_number, value: "A5"}
+              - column: {name: price, valueNumeric: 450}
+              - column: {name: stock, valueNumeric: 10}
+              - column: {name: description, value: "Ремінь"}
+        - insert:
+            tableName: parts
+            columns:
+              - column: {name: name, value: "Гальмівний диск"}
+              - column: {name: brand, value: "TRW"}
+              - column: {name: category, value: "Гальма"}
+              - column: {name: part_number, value: "A6"}
+              - column: {name: price, valueNumeric: 1200}
+              - column: {name: stock, valueNumeric: 10}
+              - column: {name: description, value: "Гальмівний диск"}

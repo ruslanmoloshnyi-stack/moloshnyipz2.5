@@ -1,0 +1,9 @@
+databaseChangeLog:
+  - changeSet:
+      id: 004-search
+      author: autoparts
+      changes:
+        - sql:
+            sql: ALTER TABLE parts ADD COLUMN search_vector tsvector GENERATED ALWAYS AS (to_tsvector('simple', coalesce(name, '') || ' ' || coalesce(description, ''))) STORED
+        - sql:
+            sql: CREATE INDEX idx_parts_search ON parts USING GIN (search_vector)

@@ -1,0 +1,20 @@
+databaseChangeLog:
+  - changeSet:
+      id: 005-search-trigger
+      author: autoparts
+      changes:
+        - sql:
+            sql: ALTER TABLE parts ALTER COLUMN search_vector DROP EXPRESSION
+        - sql:
+            sql: UPDATE parts SET search_vector = to_tsvector('simple', coalesce(name, '') || ' ' || coalesce(description, ''))
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE FUNCTION parts_search_update() RETURNS trigger AS $$
+              BEGIN
+                NEW.search_vector := to_tsvector('simple', coalesce(NEW.name, '') || ' ' || coalesce(NEW.description, ''));
+                RETURN NEW;
+              END;
+              $$ LANGUAGE plpgsql;
+        - sql:
+            sql: CREATE TRIGGER trg_parts_search BEFORE INSERT OR UPDATE ON parts FOR EACH ROW EXECUTE FUNCTION parts_search_update()

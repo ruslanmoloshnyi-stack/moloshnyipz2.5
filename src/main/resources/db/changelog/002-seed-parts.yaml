@@ -1,0 +1,35 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-seed-parts
+      author: autoparts
+      changes:
+        - insert:
+            tableName: parts
+            columns:
+              - column: {name: name, value: "Масляний фільтр"}
+              - column: {name: brand, value: "Mann"}
+              - column: {name: category, value: "Фільтри"}
+              - column: {name: part_number, value: "A1"}
+              - column: {name: price, valueNumeric: 200}
+              - column: {name: stock, valueNumeric: 10}
+              - column: {name: description, value: "Масляний фільтр"}
+        - insert:
+            tableName: parts
+            columns:
+              - column: {name: name, value: "Свічка запалювання"}
+              - column: {name: brand, value: "Bosch"}
+              - column: {name: category, value: "Двигун"}
+              - column: {name: part_number, value: "A2"}
+              - column: {name: price, valueNumeric: 150}
+              - column: {name: stock, valueNumeric: 10}
+              - column: {name: description, value: "Свічка запалювання"}
+        - insert:
+            tableName: parts
+            columns:
+              - column: {name: name, value: "Гальмівні колодки"}
+              - column: {name: brand, value: "TRW"}
+              - column: {name: category, value: "Гальма"}
+              - column: {name: part_number, value: "A3"}
+              - column: {name: price, valueNumeric: 900}
+              - column: {name: stock, valueNumeric: 10}
+              - column: {name: description, value: "Гальмівні колодки"}
